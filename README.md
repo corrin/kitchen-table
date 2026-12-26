@@ -2,7 +2,28 @@
 
 A realistic 3D food preparation simulator in the browser. Heat really moves through every piece of food on a 1–3 mm grid, so a seared steak shows a true grey band and pink centre when you cut it, a boiled egg's yolk sets on the clock, and browning only starts once a surface has dried out.
 
-**Live:** https://bytesizedinfo.github.io/kitchen-table/
+## Cooking simulator and Recipe Validator
+
+This fork supplies the food and appliance models for [Recipe Validator](https://github.com/corrin/recipe-validator#readme).
+Recipe Validator turns recipe instructions into experiments, runs this engine
+through Node and combines the results with a timeline for one cook.
+For example, if a recipe gives a cooking time but leaves out thickness, the
+validator can run the same step with two cuts and compare their centre temperatures.
+
+Use [oven-and-food-sizes](https://github.com/corrin/kitchen-table/tree/oven-and-food-sizes)
+for oven and portion-size work. The [upstream browser demo](https://bytesizedinfo.github.io/kitchen-table/)
+shows the original project. To try the fork locally, run these commands from this clone:
+
+```sh
+git switch oven-and-food-sizes
+python -I tools/serve.py 8931
+```
+
+Open [the local kitchen](http://127.0.0.1:8931/). Run `node js/test/node.mjs`
+for the simulation tests. To reproduce a validator result, use the exact revision
+pinned in its `vendor/kitchen-table` submodule. See the
+[two-thickness experiment](https://github.com/corrin/recipe-validator#try-the-simulator).
+Treat the outputs as model predictions, never as food safety guidance.
 
 ## What you can do (phase 1)
 
