@@ -25,6 +25,14 @@ pinned in its `vendor/kitchen-table` submodule. See the
 [two-thickness experiment](https://github.com/corrin/recipe-validator#try-the-simulator).
 Treat the outputs as model predictions, never as food safety guidance.
 
+### Reproduce the steak carryover discrepancy
+
+Run `node js/test/node.mjs "steak_pan_sear|steak_carryover"`. The carryover
+test reads the preceding sear's result, so run both together. On engine commits
+`d977f36` and `38bc03c`, the simulated centre rises from 54°C to 59.9°C
+during rest. That 5.9°C rise exceeds the [test's 1.5–5°C range](js/test/tests.js#L372-L379).
+Check the sear and rest conditions against the reference before tuning the model.
+
 ## What you can do (phase 1)
 
 - Take a strip steak, an egg (from the fridge or at room temperature) or a potato from the pantry.
